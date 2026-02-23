@@ -64,7 +64,7 @@ def main():
                 shot_collision = item2.collides_with(item1)
                 if shot_collision == True:
                     log_event("asteroid_shot")
-                    item1.kill()
+                    item1.split()
                     item2.kill()
 
         screen.fill("black")
