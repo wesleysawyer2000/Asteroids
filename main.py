@@ -1,6 +1,8 @@
 import pygame
 import constants
-import CircleShape
+import circleshape
+import asteroid
+import asteroidfield
 import player
 from logger import log_state
 
@@ -20,14 +22,18 @@ def main():
     dt = 0
 
     # Groups
-    updatable = pygame.sprite.Group()
-    drawable = pygame.sprite.Group()
+    updatable_group = pygame.sprite.Group()
+    drawable_group = pygame.sprite.Group()
+    asteroids_group = pygame.sprite.Group()
 
     # Group Items
-    player.Player.containers = (updatable, drawable)
+    player.Player.containers = (updatable_group, drawable_group)
+    asteroid.Asteroid.containers = (updatable_group, drawable_group, asteroids_group)
+    asteroidfield.AsteroidField.containers = (updatable_group,)
 
-    # Initialize Player
+    # Initialize Items
     player1 = player.Player(x=constants.SCREEN_WIDTH / 2, y=constants.SCREEN_HEIGHT / 2)
+    asteroidfield1 = asteroidfield.AsteroidField()
 
     # Infinite Game Loop
     while True:
@@ -39,19 +45,16 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        for item in updatable_group:
+            item.update(dt)
+
         screen.fill("black")
 
-        for item in drawable:
+        for item in drawable_group:
             item.draw(screen)
-        for item in updatable:
-            item.update(dt)
 
         pygame.display.flip()
 
-
-
-
-        clock.tick(60)
         dt = clock.tick(60) / 1000
 
 
