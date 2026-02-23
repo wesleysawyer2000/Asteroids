@@ -8,6 +8,7 @@ class Player(circleshape.CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, radius=constants.PLAYER_RADIUS)
         self.rotation = 0
+        self.cooldown = 0
 
     # Player Shape
     def triangle(self):
@@ -36,13 +37,18 @@ class Player(circleshape.CircleShape):
 
     # Shoot Method
     def shoot(self):
-        shot1 = shot.Shot(x=self.position[0], y=self.position[1], radius=constants.SHOT_RADIUS)
-        direction = pygame.Vector2(0, 1).rotate(self.rotation)
-        shot1.velocity = direction * constants.PLAYER_SHOOT_SPEED
+        if self.cooldown > 0:
+            pass
+        else:
+            self.cooldown = constants.PLAYER_SHOOT_COOLDOWN_SECONDS
+            shot1 = shot.Shot(x=self.position[0], y=self.position[1], radius=constants.SHOT_RADIUS)
+            direction = pygame.Vector2(0, 1).rotate(self.rotation)
+            shot1.velocity = direction * constants.PLAYER_SHOOT_SPEED
 
     # Key Bindings
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        self.cooldown -= dt
 
         # Move
         if keys[pygame.K_s]:
