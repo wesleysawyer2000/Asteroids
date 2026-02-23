@@ -26,10 +26,24 @@ class Player(CircleShape.CircleShape):
     def rotate (self, dt):
         self.rotation += constants.PLAYER_TURN_SPEED * dt
 
+    # Move Method
+    def move (self, dt):
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * constants.PLAYER_SPEED * dt
+        self.position += rotated_with_speed_vector
+
     # Key Bindings
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        
+        # Move
+        if keys[pygame.K_s]:
+            self.move(dt * -1)
+        if keys[pygame.K_w]:
+            self.move(dt)
 
+        # Turn
         if keys[pygame.K_a]:
             self.rotate(dt * -1)
         if keys[pygame.K_d]:
