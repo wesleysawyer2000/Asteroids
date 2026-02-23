@@ -1,5 +1,7 @@
 import pygame
 import constants
+import CircleShape
+import player
 from logger import log_state
 
 
@@ -17,6 +19,9 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    # Initialize Player
+    player1 = player.Player(x=constants.SCREEN_WIDTH / 2, y=constants.SCREEN_HEIGHT / 2)
+
     # Infinite Game Loop
     while True:
         log_state()
@@ -28,11 +33,12 @@ def main():
                 return
 
         screen.fill("black")
+        player1.draw(screen)
         pygame.display.flip()
 
         clock.tick(60)
         dt = clock.tick(60) / 1000
-        
+
 
 
 if __name__ == "__main__":
