@@ -4,6 +4,7 @@ import circleshape
 import asteroid
 import asteroidfield
 import player
+import shot
 from logger import log_state
 from logger import log_event
 import sys
@@ -27,11 +28,13 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # Group Items
     player.Player.containers = (updatable, drawable)
     asteroid.Asteroid.containers = (updatable, drawable, asteroids)
     asteroidfield.AsteroidField.containers = (updatable,)
+    shot.Shot.containers = (updatable, drawable, shots)
 
     # Initialize Items
     player1 = player.Player(x=constants.SCREEN_WIDTH / 2, y=constants.SCREEN_HEIGHT / 2)
