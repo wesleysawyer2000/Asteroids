@@ -53,12 +53,19 @@ def main():
         for item in updatable:
             item.update(dt)
 
-        for item in asteroids:
-            collision = item.collides_with(player1)
-            if collision == True:
+        for item1 in asteroids:
+            player_collision = item1.collides_with(player1)
+            if player_collision == True:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+            for item2 in shots:
+                shot_collision = item2.collides_with(item1)
+                if shot_collision == True:
+                    log_event("asteroid_shot")
+                    item1.kill()
+                    item2.kill()
 
         screen.fill("black")
 
