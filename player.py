@@ -8,7 +8,7 @@ class Player(CircleShape.CircleShape):
         super().__init__(x, y, radius=constants.PLAYER_RADIUS)
         self.rotation = 0
 
-    # Triangle
+    # Player Shape
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
@@ -22,4 +22,15 @@ class Player(CircleShape.CircleShape):
         drawing = pygame.draw.polygon(screen, "white", self.triangle(), constants.LINE_WIDTH)
         return drawing
 
+    # Rotate Method
+    def rotate (self, dt):
+        self.rotation += constants.PLAYER_TURN_SPEED * dt
 
+    # Key Bindings
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            self.rotate(dt * -1)
+        if keys[pygame.K_d]:
+            self.rotate(dt)
